@@ -1,0 +1,1243 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Portofolio Personal Ahmad Izzulkamal - Web Developer, Cyber Security & Data Analyst">
+    <meta name="keywords" content="Portofolio, IT, Web Developer, Cyber Security, Data Analyst, Kali Linux, Nmap, Ahmad Izzulkamal">
+    <meta name="author" content="Ahmad Izzulkamal">
+    <meta property="og:title" content="Ahmad Izzulkamal | Portfolio">
+    <meta property="og:description" content="Web Developer yang berfokus pada Cyber Security & Analisis Data.">
+    <meta property="og:type" content="website">
+    <title>Ahmad Izzulkamal | Portfolio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        heading: ['Poppins', 'sans-serif'],
+                    },
+                    colors: {
+                        greenPrimary: '#10B981',
+                        greenHover: '#059669',
+                        greenLight: '#D1FAE5',
+                        darkBg: '#060D1B',
+                        darkCard: '#0C1829',
+                        darkSurface: '#111F36',
+                        darkBorder: '#1A2D4A',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+        body { font-family: 'Inter', sans-serif; overflow-x: hidden; }
+        h1, h2, h3, h4, h5, h6, .font-heading { font-family: 'Poppins', sans-serif; }
+
+        /* Preloader */
+        #preloader {
+            position: fixed; inset: 0; z-index: 9999;
+            background: #060D1B;
+            display: flex; align-items: center; justify-content: center;
+            transition: opacity 0.6s ease, visibility 0.6s ease;
+        }
+        #preloader.loaded { opacity: 0; visibility: hidden; pointer-events: none; }
+        .loader-ring {
+            width: 60px; height: 60px; border-radius: 50%;
+            border: 3px solid transparent; border-top-color: #10B981;
+            animation: spin 0.8s linear infinite; position: relative;
+        }
+        .loader-ring::before {
+            content: ''; position: absolute; inset: 6px; border-radius: 50%;
+            border: 3px solid transparent; border-top-color: #34D399;
+            animation: spin 1.2s linear infinite reverse;
+        }
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        /* Typing cursor */
+        .typing-cursor::after { content: '|'; animation: blink 1s step-end infinite; color: #10B981; font-weight: 300; }
+        @keyframes blink { 50% { opacity: 0; } }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #10B981; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: #059669; }
+
+        /* Gradient text */
+        .gradient-text {
+            background: linear-gradient(135deg, #10B981 0%, #34D399 40%, #6EE7B7 70%, #10B981 100%);
+            background-size: 200% 200%;
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: gradientShift 4s ease infinite;
+        }
+        @keyframes gradientShift { 0%,100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
+
+        /* Noise overlay */
+        .noise-overlay {
+            position: fixed; inset: 0; z-index: 1; pointer-events: none; opacity: 0.03;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+            background-repeat: repeat; background-size: 256px 256px;
+        }
+
+        /* Glassmorphism card */
+        .glass-card {
+            background: rgba(12, 24, 41, 0.6);
+            backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(16, 185, 129, 0.08);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .glass-card:hover {
+            border-color: rgba(16, 185, 129, 0.25);
+            box-shadow: 0 0 40px rgba(16, 185, 129, 0.07), 0 20px 60px rgba(0,0,0,0.3);
+            transform: translateY(-4px);
+        }
+
+        /* Floating shapes */
+        .float-shape {
+            position: absolute; border-radius: 50%; pointer-events: none;
+            filter: blur(80px); opacity: 0.15;
+        }
+        .float-shape-1 { width: 400px; height: 400px; background: #10B981; top: -100px; right: -100px; animation: floatA 8s ease-in-out infinite; }
+        .float-shape-2 { width: 300px; height: 300px; background: #059669; bottom: -50px; left: -100px; animation: floatB 10s ease-in-out infinite; }
+        .float-shape-3 { width: 200px; height: 200px; background: #34D399; top: 50%; left: 50%; animation: floatC 12s ease-in-out infinite; }
+        @keyframes floatA { 0%,100% { transform: translate(0,0) scale(1); } 50% { transform: translate(-30px, 30px) scale(1.1); } }
+        @keyframes floatB { 0%,100% { transform: translate(0,0) scale(1); } 50% { transform: translate(20px, -20px) scale(0.9); } }
+        @keyframes floatC { 0%,100% { transform: translate(-50%,-50%) scale(1); } 50% { transform: translate(-40%,-60%) scale(1.15); } }
+
+        /* Hero canvas */
+        #hero-canvas { position: absolute; inset: 0; z-index: 0; }
+
+        /* Avatar ring */
+        .avatar-ring {
+            position: relative; display: inline-block;
+        }
+        .avatar-ring::before {
+            content: ''; position: absolute; inset: -6px; border-radius: 50%;
+            background: conic-gradient(from 0deg, #10B981, #34D399, #6EE7B7, #10B981);
+            animation: ringRotate 3s linear infinite; z-index: 0;
+        }
+        .avatar-ring::after {
+            content: ''; position: absolute; inset: -3px; border-radius: 50%;
+            background: #060D1B; z-index: 1;
+        }
+        .avatar-ring img { position: relative; z-index: 2; }
+        @keyframes ringRotate { to { transform: rotate(360deg); } }
+
+        /* Skill bar fill */
+        .skill-bar-fill { width: 0; transition: width 1.5s cubic-bezier(0.4, 0, 0.2, 1); }
+        .skill-bar-fill.animated { width: var(--fill-width); }
+
+        /* Nav active link */
+        .nav-link { position: relative; }
+        .nav-link::after {
+            content: ''; position: absolute; bottom: -4px; left: 50%; width: 0; height: 2px;
+            background: #10B981; border-radius: 2px; transition: all 0.3s ease; transform: translateX(-50%);
+        }
+        .nav-link.active::after, .nav-link:hover::after { width: 100%; }
+
+        /* Section divider glow */
+        .section-glow {
+            position: relative;
+        }
+        .section-glow::before {
+            content: ''; position: absolute; top: 0; left: 50%; transform: translateX(-50%);
+            width: 200px; height: 1px;
+            background: linear-gradient(90deg, transparent, #10B981, transparent);
+        }
+
+        /* Mobile menu animation */
+        #mobile-menu { max-height: 0; overflow: hidden; transition: max-height 0.4s ease, opacity 0.3s ease; opacity: 0; }
+        #mobile-menu.open { max-height: 400px; opacity: 1; }
+
+        /* Project card image shimmer */
+        .card-shimmer { position: relative; overflow: hidden; }
+        .card-shimmer::after {
+            content: ''; position: absolute; top: 0; left: -100%; width: 50%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.05), transparent);
+            transition: left 0.6s ease;
+        }
+        .card-shimmer:hover::after { left: 100%; }
+
+        /* Pulse dot */
+        .pulse-dot { position: relative; }
+        .pulse-dot::before {
+            content: ''; position: absolute; inset: -3px; border-radius: 50%;
+            background: #10B981; animation: pulseDot 2s ease-in-out infinite; opacity: 0;
+        }
+        @keyframes pulseDot { 0% { transform: scale(0.8); opacity: 0.6; } 100% { transform: scale(2); opacity: 0; } }
+
+        /* Contact form input focus */
+        .form-input {
+            background: rgba(17, 31, 54, 0.8); border: 1px solid rgba(26, 45, 74, 0.8);
+            transition: all 0.3s ease;
+        }
+        .form-input:focus {
+            border-color: #10B981; box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.1);
+            outline: none;
+        }
+
+        /* Timeline line */
+        .timeline-line {
+            position: absolute; left: 50%; top: 0; bottom: 0; width: 2px;
+            background: linear-gradient(to bottom, transparent, #10B981, transparent);
+            transform: translateX(-50%);
+        }
+        @media (max-width: 767px) {
+            .timeline-line { left: 20px; }
+        }
+
+        /* Smooth reveal for sections */
+        .reveal-up { opacity: 0; transform: translateY(40px); transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1); }
+        .reveal-up.visible { opacity: 1; transform: translateY(0); }
+
+        /* Stagger children */
+        .stagger-children > * { opacity: 0; transform: translateY(20px); transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1); }
+        .stagger-children.visible > *:nth-child(1) { transition-delay: 0.1s; }
+        .stagger-children.visible > *:nth-child(2) { transition-delay: 0.2s; }
+        .stagger-children.visible > *:nth-child(3) { transition-delay: 0.3s; }
+        .stagger-children.visible > *:nth-child(4) { transition-delay: 0.4s; }
+        .stagger-children.visible > *:nth-child(5) { transition-delay: 0.5s; }
+        .stagger-children.visible > *:nth-child(6) { transition-delay: 0.6s; }
+        .stagger-children.visible > *:nth-child(7) { transition-delay: 0.7s; }
+        .stagger-children.visible > *:nth-child(8) { transition-delay: 0.8s; }
+        .stagger-children.visible > *:nth-child(9) { transition-delay: 0.9s; }
+        .stagger-children.visible > * { opacity: 1; transform: translateY(0); }
+
+        /* Stat counter */
+        .stat-number { font-variant-numeric: tabular-nums; }
+
+        /* Toast notification */
+        .toast {
+            position: fixed; bottom: 2rem; left: 50%; transform: translateX(-50%) translateY(100px);
+            z-index: 9999; transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.4s ease;
+            opacity: 0; pointer-events: none;
+        }
+        .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; pointer-events: auto; }
+
+        /* Decorative grid */
+        .grid-bg {
+            background-image:
+                linear-gradient(rgba(16,185,129,0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(16,185,129,0.03) 1px, transparent 1px);
+            background-size: 60px 60px;
+        }
+    </style>
+</head>
+<body class="bg-darkBg text-slate-200 transition-colors duration-300">
+
+    <!-- Preloader -->
+    <div id="preloader">
+        <div class="text-center">
+            <div class="loader-ring mx-auto mb-4"></div>
+            <p class="text-greenPrimary font-heading font-bold text-lg tracking-wider">AIZ</p>
+        </div>
+    </div>
+
+    <!-- Noise Overlay -->
+    <div class="noise-overlay"></div>
+
+    <!-- Navbar -->
+    <nav id="navbar" class="fixed w-full z-40 transition-all duration-500">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <a href="#home" class="font-heading font-extrabold text-xl tracking-tight group">
+                    <span class="text-greenPrimary">A</span><span class="text-slate-200 group-hover:text-slate-100 transition">IZ</span><span class="text-greenPrimary">.</span>
+                </a>
+
+                <div class="hidden md:flex items-center">
+                    <div class="flex items-center gap-1 px-2 py-1.5 rounded-full border border-darkBorder/50 bg-darkCard/50 backdrop-blur-xl">
+                        <a href="#home" class="nav-link px-4 py-2 text-sm font-medium text-slate-400 hover:text-greenPrimary transition rounded-full">Home</a>
+                        <a href="#about" class="nav-link px-4 py-2 text-sm font-medium text-slate-400 hover:text-greenPrimary transition rounded-full">Tentang</a>
+                        <a href="#skills" class="nav-link px-4 py-2 text-sm font-medium text-slate-400 hover:text-greenPrimary transition rounded-full">Keahlian</a>
+                        <a href="#projects" class="nav-link px-4 py-2 text-sm font-medium text-slate-400 hover:text-greenPrimary transition rounded-full">Project</a>
+                        <a href="#certifications" class="nav-link px-4 py-2 text-sm font-medium text-slate-400 hover:text-greenPrimary transition rounded-full">Sertifikasi</a>
+                        <a href="#contact" class="nav-link px-4 py-2 text-sm font-medium text-slate-400 hover:text-greenPrimary transition rounded-full">Kontak</a>
+                        <div class="w-px h-5 bg-darkBorder mx-2"></div>
+                        <button id="theme-toggle" class="p-2 rounded-full hover:bg-darkBorder/50 transition" title="Toggle Theme">
+                            <i id="theme-icon" class="fas fa-sun text-sm text-slate-400 hover:text-yellow-400 transition"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="md:hidden flex items-center gap-3">
+                    <button id="theme-toggle-mobile" class="p-2 rounded-lg hover:bg-darkSurface transition">
+                        <i id="theme-icon-mobile" class="fas fa-sun text-sm text-slate-400"></i>
+                    </button>
+                    <button id="mobile-menu-btn" class="p-2 rounded-lg hover:bg-darkSurface transition text-slate-300">
+                        <i class="fas fa-bars text-lg" id="menu-icon"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div id="mobile-menu" class="md:hidden bg-darkCard/95 backdrop-blur-xl border-t border-darkBorder/50 absolute w-full">
+            <div class="px-6 py-4 space-y-1">
+                <a href="#home" class="mobile-link block px-4 py-3 text-slate-400 hover:text-greenPrimary hover:bg-darkSurface rounded-xl transition text-sm font-medium">Home</a>
+                <a href="#about" class="mobile-link block px-4 py-3 text-slate-400 hover:text-greenPrimary hover:bg-darkSurface rounded-xl transition text-sm font-medium">Tentang</a>
+                <a href="#skills" class="mobile-link block px-4 py-3 text-slate-400 hover:text-greenPrimary hover:bg-darkSurface rounded-xl transition text-sm font-medium">Keahlian</a>
+                <a href="#projects" class="mobile-link block px-4 py-3 text-slate-400 hover:text-greenPrimary hover:bg-darkSurface rounded-xl transition text-sm font-medium">Project</a>
+                <a href="#certifications" class="mobile-link block px-4 py-3 text-slate-400 hover:text-greenPrimary hover:bg-darkSurface rounded-xl transition text-sm font-medium">Sertifikasi</a>
+                <a href="#contact" class="mobile-link block px-4 py-3 text-slate-400 hover:text-greenPrimary hover:bg-darkSurface rounded-xl transition text-sm font-medium">Kontak</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ===== HERO ===== -->
+    <section id="home" class="relative min-h-screen flex items-center justify-center overflow-hidden">
+        <canvas id="hero-canvas"></canvas>
+        <div class="float-shape float-shape-1"></div>
+        <div class="float-shape float-shape-2"></div>
+        <div class="float-shape float-shape-3"></div>
+
+        <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col-reverse lg:flex-row items-center gap-12 lg:gap-20 pt-24 pb-16">
+            <div class="flex-1 text-center lg:text-left">
+                <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-greenPrimary/20 bg-greenPrimary/5 mb-6" data-aos="fade-down" data-aos-delay="200">
+                    <span class="w-2 h-2 rounded-full bg-greenPrimary pulse-dot"></span>
+                    <span class="text-greenPrimary text-xs font-semibold tracking-wider uppercase">Available for opportunities</span>
+                </div>
+
+                <h1 class="text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-extrabold leading-tight mb-4 font-heading" data-aos="fade-right" data-aos-delay="300">
+                    <span class="text-slate-100">Saya</span><br>
+                    <span class="gradient-text">Ahmad Izzulkamal</span>
+                </h1>
+
+                <h2 class="text-lg sm:text-xl lg:text-2xl text-slate-500 mb-6 h-8" data-aos="fade-right" data-aos-delay="400">
+                    <span id="typing-text" class="typing-cursor font-medium"></span>
+                </h2>
+
+                <p class="text-slate-500 mb-10 max-w-lg mx-auto lg:mx-0 leading-relaxed text-base lg:text-lg" data-aos="fade-right" data-aos-delay="500">
+                    Memiliki minat mendalam pada bidang Web Development dan Data Analyst, serta saat ini berfokus penuh mengembangkan keahlian di dunia Cyber Security.
+                </p>
+
+                <div class="flex flex-col sm:flex-row justify-center lg:justify-start gap-4 mb-10" data-aos="fade-up" data-aos-delay="600">
+                    <a href="#projects" class="group px-8 py-3.5 bg-greenPrimary hover:bg-greenHover text-white rounded-xl transition-all duration-300 font-semibold text-sm inline-flex items-center justify-center gap-2 shadow-lg shadow-greenPrimary/20 hover:shadow-greenPrimary/40 hover:-translate-y-0.5">
+                        <i class="fas fa-briefcase text-xs"></i> Lihat Portofolio
+                        <i class="fas fa-arrow-right text-xs group-hover:translate-x-1 transition-transform"></i>
+                    </a>
+                    <a href="#contact" class="px-8 py-3.5 border border-darkBorder hover:border-greenPrimary/40 text-slate-300 hover:text-greenPrimary rounded-xl transition-all duration-300 font-semibold text-sm inline-flex items-center justify-center gap-2 hover:-translate-y-0.5">
+                        <i class="fas fa-paper-plane text-xs"></i> Hubungi Saya
+                    </a>
+                </div>
+
+                <div class="flex gap-3 justify-center lg:justify-start" data-aos="fade-up" data-aos-delay="700">
+                    <a href="https://github.com/UsernameGithubAnda" target="_blank" class="w-11 h-11 rounded-xl flex items-center justify-center bg-darkSurface border border-darkBorder text-slate-500 hover:text-greenPrimary hover:border-greenPrimary/30 transition-all duration-300 hover:-translate-y-1" title="GitHub">
+                        <i class="fab fa-github"></i>
+                    </a>
+                    <a href="https://linkedin.com/in/UsernameLinkedInAnda" target="_blank" class="w-11 h-11 rounded-xl flex items-center justify-center bg-darkSurface border border-darkBorder text-slate-500 hover:text-greenPrimary hover:border-greenPrimary/30 transition-all duration-300 hover:-translate-y-1" title="LinkedIn">
+                        <i class="fab fa-linkedin-in"></i>
+                    </a>
+                    <a href="mailto:emailanda@example.com" class="w-11 h-11 rounded-xl flex items-center justify-center bg-darkSurface border border-darkBorder text-slate-500 hover:text-greenPrimary hover:border-greenPrimary/30 transition-all duration-300 hover:-translate-y-1" title="Email">
+                        <i class="fas fa-envelope"></i>
+                    </a>
+                    <a href="https://wa.me/62812XXXX" target="_blank" class="w-11 h-11 rounded-xl flex items-center justify-center bg-darkSurface border border-darkBorder text-slate-500 hover:text-greenPrimary hover:border-greenPrimary/30 transition-all duration-300 hover:-translate-y-1" title="WhatsApp">
+                        <i class="fab fa-whatsapp"></i>
+                    </a>
+                </div>
+            </div>
+
+            <div class="flex-shrink-0" data-aos="zoom-out" data-aos-delay="400">
+                <div class="avatar-ring w-56 h-56 sm:w-64 sm:h-64 lg:w-72 lg:h-72">
+                    <img src="https://ui-avatars.com/api/?name=Ahmad+Izzulkamal&background=10B981&color=fff&size=512&font-size=0.33&bold=true" alt="Ahmad Izzulkamal" class="w-full h-full object-cover rounded-full">
+                </div>
+            </div>
+        </div>
+
+        <!-- Scroll indicator -->
+        <div class="absolute bottom-8 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center gap-2 opacity-50" data-aos="fade-up" data-aos-delay="1000">
+            <span class="text-xs text-slate-500 tracking-widest uppercase">Scroll</span>
+            <div class="w-5 h-8 rounded-full border border-slate-600 flex justify-center pt-1.5">
+                <div class="w-1 h-2 bg-greenPrimary rounded-full animate-bounce"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== TENTANG SAYA ===== -->
+    <section id="about" class="py-24 lg:py-32 relative section-glow grid-bg">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 reveal-up">
+                <span class="text-greenPrimary text-xs font-bold tracking-[0.25em] uppercase mb-3 block">Tentang Saya</span>
+                <h2 class="text-3xl md:text-4xl lg:text-5xl font-bold text-slate-100 font-heading">
+                    Kenali Lebih <span class="gradient-text">Dekat</span>
+                </h2>
+            </div>
+
+            <div class="flex flex-col lg:flex-row gap-12 lg:gap-16 items-center">
+                <div class="w-full lg:w-2/5 reveal-up">
+                    <div class="relative">
+                        <div class="absolute -inset-4 bg-gradient-to-br from-greenPrimary/10 to-transparent rounded-3xl blur-2xl"></div>
+                        <img src="https://ui-avatars.com/api/?name=Ahmad+Izzulkamal&background=D1FAE5&color=059669&size=512&font-size=0.33&bold=true" alt="Profile" class="relative w-full max-w-sm mx-auto rounded-2xl shadow-2xl">
+                        <!-- Decorative badge -->
+                        <div class="absolute -bottom-4 -right-4 lg:right-auto lg:-left-4 glass-card px-4 py-3 rounded-xl flex items-center gap-3">
+                            <div class="w-10 h-10 bg-greenPrimary/10 rounded-lg flex items-center justify-center">
+                                <i class="fas fa-shield-alt text-greenPrimary"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs text-slate-500">Fokus Saat Ini</p>
+                                <p class="text-sm font-bold text-slate-200">Cyber Security</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="w-full lg:w-3/5 reveal-up" style="transition-delay: 0.2s;">
+                    <h3 class="text-2xl font-bold mb-4 text-slate-100 font-heading">Web Developer, Cyber Security & Data Analyst</h3>
+                    <p class="text-slate-400 mb-6 leading-relaxed">
+                        Saya merupakan seorang Web Developer dengan fondasi minat yang kuat pada Data Analyst. Untuk memperluas kapabilitas teknologi, saat ini saya mendedikasikan fokus pada bidang Cyber Security. Saya telah terbiasa menggunakan berbagai sistem operasi seperti Kali Linux, Ubuntu, dan CentOS 7, serta aktif mengeksplorasi tools keamanan seperti Burp Suite dan Nmap.
+                    </p>
+
+                    <!-- Stats -->
+                    <div class="grid grid-cols-3 gap-4 mb-8">
+                        <div class="text-center p-4 glass-card rounded-xl">
+                            <p class="text-2xl lg:text-3xl font-extrabold text-greenPrimary stat-number" data-target="3">0</p>
+                            <p class="text-xs text-slate-500 mt-1 font-medium">Bidang Keahlian</p>
+                        </div>
+                        <div class="text-center p-4 glass-card rounded-xl">
+                            <p class="text-2xl lg:text-3xl font-extrabold text-greenPrimary stat-number" data-target="3">0</p>
+                            <p class="text-xs text-slate-500 mt-1 font-medium">Sertifikasi</p>
+                        </div>
+                        <div class="text-center p-4 glass-card rounded-xl">
+                            <p class="text-2xl lg:text-3xl font-extrabold text-greenPrimary stat-number" data-target="9">0</p>
+                            <p class="text-xs text-slate-500 mt-1 font-medium">Tools Dikuasai</p>
+                        </div>
+                    </div>
+
+                    <!-- Focus areas -->
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-8 stagger-children">
+                        <div class="p-4 glass-card rounded-xl text-center group cursor-default">
+                            <div class="w-10 h-10 bg-greenPrimary/10 rounded-lg flex items-center justify-center mx-auto mb-2 group-hover:bg-greenPrimary/20 transition">
+                                <i class="fas fa-code text-greenPrimary group-hover:scale-110 transition-transform"></i>
+                            </div>
+                            <h4 class="font-semibold text-xs text-slate-300">Web Dev</h4>
+                        </div>
+                        <div class="p-4 glass-card rounded-xl text-center group cursor-default">
+                            <div class="w-10 h-10 bg-greenPrimary/10 rounded-lg flex items-center justify-center mx-auto mb-2 group-hover:bg-greenPrimary/20 transition">
+                                <i class="fas fa-shield-alt text-greenPrimary group-hover:scale-110 transition-transform"></i>
+                            </div>
+                            <h4 class="font-semibold text-xs text-slate-300">Security</h4>
+                        </div>
+                        <div class="p-4 glass-card rounded-xl text-center group cursor-default">
+                            <div class="w-10 h-10 bg-greenPrimary/10 rounded-lg flex items-center justify-center mx-auto mb-2 group-hover:bg-greenPrimary/20 transition">
+                                <i class="fas fa-chart-line text-greenPrimary group-hover:scale-110 transition-transform"></i>
+                            </div>
+                            <h4 class="font-semibold text-xs text-slate-300">Data</h4>
+                        </div>
+                        <div class="p-4 glass-card rounded-xl text-center group cursor-default">
+                            <div class="w-10 h-10 bg-greenPrimary/10 rounded-lg flex items-center justify-center mx-auto mb-2 group-hover:bg-greenPrimary/20 transition">
+                                <i class="fab fa-linux text-greenPrimary group-hover:scale-110 transition-transform"></i>
+                            </div>
+                            <h4 class="font-semibold text-xs text-slate-300">Linux OS</h4>
+                        </div>
+                    </div>
+
+                    <a href="CV_Ahmad_Izzulkamal.pdf" download="CV_Ahmad_Izzulkamal.pdf" class="group inline-flex items-center gap-3 px-7 py-3.5 bg-greenPrimary hover:bg-greenHover text-white rounded-xl transition-all duration-300 shadow-lg shadow-greenPrimary/20 hover:shadow-greenPrimary/40 font-semibold text-sm hover:-translate-y-0.5">
+                        <i class="fas fa-download text-xs"></i> Download CV
+                        <i class="fas fa-arrow-down text-xs group-hover:translate-y-0.5 transition-transform"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== KEAHLIAN ===== -->
+    <section id="skills" class="py-24 lg:py-32 relative">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 reveal-up">
+                <span class="text-greenPrimary text-xs font-bold tracking-[0.25em] uppercase mb-3 block">Keahlian</span>
+                <h2 class="text-3xl md:text-4xl lg:text-5xl font-bold text-slate-100 font-heading">
+                    Teknis <span class="gradient-text">Skillset</span>
+                </h2>
+                <p class="text-slate-500 mt-4 max-w-2xl mx-auto text-sm lg:text-base">Lingkungan sistem dan instrumen yang rutin saya gunakan untuk pengembangan, analisis data, dan pengujian keamanan.</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-5 stagger-children" id="skill-cards">
+                <!-- Kali Linux -->
+                <div class="glass-card rounded-2xl p-6 group">
+                    <div class="flex items-start justify-between mb-5">
+                        <div class="w-12 h-12 bg-greenPrimary/10 rounded-xl flex items-center justify-center group-hover:bg-greenPrimary/20 transition">
+                            <i class="fab fa-linux text-xl text-greenPrimary"></i>
+                        </div>
+                        <span class="text-xs font-bold text-greenPrimary bg-greenPrimary/10 px-2.5 py-1 rounded-full">Advanced</span>
+                    </div>
+                    <h3 class="font-bold text-slate-100 mb-2 font-heading">Kali Linux</h3>
+                    <p class="text-xs text-slate-500 mb-4 leading-relaxed">Distribusi Linux khusus pengujian keamanan dan penetrasi yang menjadi OS utama untuk aktivitas security testing.</p>
+                    <div class="w-full h-1.5 bg-darkBorder rounded-full overflow-hidden">
+                        <div class="skill-bar-fill h-full bg-gradient-to-r from-greenPrimary to-emerald-400 rounded-full" style="--fill-width: 85%"></div>
+                    </div>
+                </div>
+
+                <!-- Ubuntu -->
+                <div class="glass-card rounded-2xl p-6 group">
+                    <div class="flex items-start justify-between mb-5">
+                        <div class="w-12 h-12 bg-orange-500/10 rounded-xl flex items-center justify-center group-hover:bg-orange-500/20 transition">
+                            <i class="fab fa-ubuntu text-xl text-orange-400"></i>
+                        </div>
+                        <span class="text-xs font-bold text-orange-400 bg-orange-500/10 px-2.5 py-1 rounded-full">Advanced</span>
+                    </div>
+                    <h3 class="font-bold text-slate-100 mb-2 font-heading">Ubuntu</h3>
+                    <p class="text-xs text-slate-500 mb-4 leading-relaxed">Sistem operasi berbasis Debian yang digunakan untuk pengembangan web, deployment server, dan environment testing.</p>
+                    <div class="w-full h-1.5 bg-darkBorder rounded-full overflow-hidden">
+                        <div class="skill-bar-fill h-full bg-gradient-to-r from-orange-500 to-amber-400 rounded-full" style="--fill-width: 80%"></div>
+                    </div>
+                </div>
+
+                <!-- CentOS 7 -->
+                <div class="glass-card rounded-2xl p-6 group">
+                    <div class="flex items-start justify-between mb-5">
+                        <div class="w-12 h-12 bg-purple-500/10 rounded-xl flex items-center justify-center group-hover:bg-purple-500/20 transition">
+                            <i class="fab fa-centos text-xl text-purple-400"></i>
+                        </div>
+                        <span class="text-xs font-bold text-purple-400 bg-purple-500/10 px-2.5 py-1 rounded-full">Intermediate</span>
+                    </div>
+                    <h3 class="font-bold text-slate-100 mb-2 font-heading">CentOS 7</h3>
+                    <p class="text-xs text-slate-500 mb-4 leading-relaxed">Enterprise-grade Linux untuk server production, manajemen log, dan analisis keamanan infrastruktur jaringan.</p>
+                    <div class="w-full h-1.5 bg-darkBorder rounded-full overflow-hidden">
+                        <div class="skill-bar-fill h-full bg-gradient-to-r from-purple-500 to-violet-400 rounded-full" style="--fill-width: 65%"></div>
+                    </div>
+                </div>
+
+                <!-- Burp Suite -->
+                <div class="glass-card rounded-2xl p-6 group">
+                    <div class="flex items-start justify-between mb-5">
+                        <div class="w-12 h-12 bg-amber-500/10 rounded-xl flex items-center justify-center group-hover:bg-amber-500/20 transition">
+                            <i class="fas fa-bug text-xl text-amber-400"></i>
+                        </div>
+                        <span class="text-xs font-bold text-amber-400 bg-amber-500/10 px-2.5 py-1 rounded-full">Intermediate</span>
+                    </div>
+                    <h3 class="font-bold text-slate-100 mb-2 font-heading">Burp Suite</h3>
+                    <p class="text-xs text-slate-500 mb-4 leading-relaxed">Platform untuk pengujian keamanan aplikasi web, termasuk proxy interception, scanning, dan eksploitasi kerentanan.</p>
+                    <div class="w-full h-1.5 bg-darkBorder rounded-full overflow-hidden">
+                        <div class="skill-bar-fill h-full bg-gradient-to-r from-amber-500 to-yellow-400 rounded-full" style="--fill-width: 70%"></div>
+                    </div>
+                </div>
+
+                <!-- Nmap -->
+                <div class="glass-card rounded-2xl p-6 group">
+                    <div class="flex items-start justify-between mb-5">
+                        <div class="w-12 h-12 bg-cyan-500/10 rounded-xl flex items-center justify-center group-hover:bg-cyan-500/20 transition">
+                            <i class="fas fa-radar text-xl text-cyan-400"></i>
+                        </div>
+                        <span class="text-xs font-bold text-cyan-400 bg-cyan-500/10 px-2.5 py-1 rounded-full">Advanced</span>
+                    </div>
+                    <h3 class="font-bold text-slate-100 mb-2 font-heading">Nmap</h3>
+                    <p class="text-xs text-slate-500 mb-4 leading-relaxed">Network scanner untuk discovery host, service detection, dan vulnerability assessment pada infrastruktur jaringan.</p>
+                    <div class="w-full h-1.5 bg-darkBorder rounded-full overflow-hidden">
+                        <div class="skill-bar-fill h-full bg-gradient-to-r from-cyan-500 to-teal-400 rounded-full" style="--fill-width: 80%"></div>
+                    </div>
+                </div>
+
+                <!-- Python -->
+                <div class="glass-card rounded-2xl p-6 group">
+                    <div class="flex items-start justify-between mb-5">
+                        <div class="w-12 h-12 bg-blue-500/10 rounded-xl flex items-center justify-center group-hover:bg-blue-500/20 transition">
+                            <i class="fab fa-python text-xl text-blue-400"></i>
+                        </div>
+                        <span class="text-xs font-bold text-blue-400 bg-blue-500/10 px-2.5 py-1 rounded-full">Intermediate</span>
+                    </div>
+                    <h3 class="font-bold text-slate-100 mb-2 font-heading">Python</h3>
+                    <p class="text-xs text-slate-500 mb-4 leading-relaxed">Bahasa pemrograman untuk otomasi skrip keamanan, pemrosesan data log, dan pengembangan tools analisis sederhana.</p>
+                    <div class="w-full h-1.5 bg-darkBorder rounded-full overflow-hidden">
+                        <div class="skill-bar-fill h-full bg-gradient-to-r from-blue-500 to-indigo-400 rounded-full" style="--fill-width: 65%"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Additional skill tags -->
+            <div class="mt-10 flex flex-wrap justify-center gap-3 reveal-up" style="transition-delay: 0.6s;">
+                <span class="px-4 py-2 glass-card rounded-lg text-xs font-semibold text-slate-400 hover:text-greenPrimary cursor-default">Web Development</span>
+                <span class="px-4 py-2 glass-card rounded-lg text-xs font-semibold text-slate-400 hover:text-greenPrimary cursor-default">Data Analytics</span>
+                <span class="px-4 py-2 glass-card rounded-lg text-xs font-semibold text-slate-400 hover:text-greenPrimary cursor-default">Bash Scripting</span>
+                <span class="px-4 py-2 glass-card rounded-lg text-xs font-semibold text-slate-400 hover:text-greenPrimary cursor-default">Network Security</span>
+                <span class="px-4 py-2 glass-card rounded-lg text-xs font-semibold text-slate-400 hover:text-greenPrimary cursor-default">OWASP Top 10</span>
+                <span class="px-4 py-2 glass-card rounded-lg text-xs font-semibold text-slate-400 hover:text-greenPrimary cursor-default">Log Analysis</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== PROJECTS ===== -->
+    <section id="projects" class="py-24 lg:py-32 relative section-glow grid-bg">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 reveal-up">
+                <span class="text-greenPrimary text-xs font-bold tracking-[0.25em] uppercase mb-3 block">Portfolio</span>
+                <h2 class="text-3xl md:text-4xl lg:text-5xl font-bold text-slate-100 font-heading">
+                    Karya & <span class="gradient-text">Project</span>
+                </h2>
+                <p class="text-slate-500 mt-4 max-w-2xl mx-auto text-sm lg:text-base">Simulasi keamanan, analisis data, dan pengembangan web yang pernah saya kerjakan.</p>
+            </div>
+
+            <!-- Filter tabs -->
+            <div class="flex justify-center gap-2 mb-12 reveal-up" style="transition-delay: 0.1s;">
+                <button class="filter-btn active px-5 py-2 rounded-xl text-xs font-bold tracking-wider uppercase transition-all duration-300" data-filter="all">Semua</button>
+                <button class="filter-btn px-5 py-2 rounded-xl text-xs font-bold tracking-wider uppercase transition-all duration-300" data-filter="security">Security</button>
+                <button class="filter-btn px-5 py-2 rounded-xl text-xs font-bold tracking-wider uppercase transition-all duration-300" data-filter="data">Data</button>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6" id="project-list">
+                <!-- Card 1 -->
+                <div class="project-card glass-card rounded-2xl overflow-hidden cursor-pointer group" data-category="security" onclick="openModal('modal1')">
+                    <div class="relative overflow-hidden h-48 card-shimmer">
+                        <img src="https://picsum.photos/seed/vuln-assess/600/400.jpg" alt="Vulnerability Assessment" class="w-full h-full object-cover group-hover:scale-110 transition duration-700 ease-out">
+                        <div class="absolute inset-0 bg-gradient-to-t from-darkBg/80 via-transparent to-transparent"></div>
+                        <div class="absolute top-3 right-3">
+                            <span class="px-2.5 py-1 bg-red-500/20 text-red-400 text-[10px] font-bold rounded-full backdrop-blur-md border border-red-500/20">Security</span>
+                        </div>
+                        <div class="absolute bottom-3 left-3 right-3 flex items-center justify-between opacity-0 translate-y-4 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300">
+                            <span class="text-white font-semibold text-sm">Lihat Detail</span>
+                            <div class="w-8 h-8 bg-greenPrimary rounded-full flex items-center justify-center">
+                                <i class="fas fa-arrow-right text-xs text-white"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-5">
+                        <h3 class="text-lg font-bold mb-2 text-slate-100 group-hover:text-greenPrimary transition font-heading">Vulnerability Assessment</h3>
+                        <p class="text-slate-500 text-xs mb-4 line-clamp-2 leading-relaxed">Pemindaian kerentanan jaringan server lokal menggunakan Nmap dan pelaporan status keamanan.</p>
+                        <div class="flex flex-wrap gap-1.5">
+                            <span class="text-[10px] font-bold px-2 py-0.5 bg-darkSurface text-slate-400 rounded-md">Kali Linux</span>
+                            <span class="text-[10px] font-bold px-2 py-0.5 bg-darkSurface text-slate-400 rounded-md">Nmap</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="project-card glass-card rounded-2xl overflow-hidden cursor-pointer group" data-category="security" onclick="openModal('modal2')">
+                    <div class="relative overflow-hidden h-48 card-shimmer">
+                        <img src="https://picsum.photos/seed/web-pentest/600/400.jpg" alt="Web Application Pentest" class="w-full h-full object-cover group-hover:scale-110 transition duration-700 ease-out">
+                        <div class="absolute inset-0 bg-gradient-to-t from-darkBg/80 via-transparent to-transparent"></div>
+                        <div class="absolute top-3 right-3">
+                            <span class="px-2.5 py-1 bg-red-500/20 text-red-400 text-[10px] font-bold rounded-full backdrop-blur-md border border-red-500/20">Security</span>
+                        </div>
+                        <div class="absolute bottom-3 left-3 right-3 flex items-center justify-between opacity-0 translate-y-4 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300">
+                            <span class="text-white font-semibold text-sm">Lihat Detail</span>
+                            <div class="w-8 h-8 bg-greenPrimary rounded-full flex items-center justify-center">
+                                <i class="fas fa-arrow-right text-xs text-white"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-5">
+                        <h3 class="text-lg font-bold mb-2 text-slate-100 group-hover:text-greenPrimary transition font-heading">Web Application Pentest</h3>
+                        <p class="text-slate-500 text-xs mb-4 line-clamp-2 leading-relaxed">Simulasi uji keamanan pada aplikasi web menggunakan Burp Suite untuk mendeteksi injeksi dan kerentanan XSS.</p>
+                        <div class="flex flex-wrap gap-1.5">
+                            <span class="text-[10px] font-bold px-2 py-0.5 bg-darkSurface text-slate-400 rounded-md">Burp Suite</span>
+                            <span class="text-[10px] font-bold px-2 py-0.5 bg-darkSurface text-slate-400 rounded-md">Web Security</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="project-card glass-card rounded-2xl overflow-hidden cursor-pointer group" data-category="data" onclick="openModal('modal3')">
+                    <div class="relative overflow-hidden h-48 card-shimmer">
+                        <img src="https://picsum.photos/seed/log-analysis/600/400.jpg" alt="Server Log Data Analysis" class="w-full h-full object-cover group-hover:scale-110 transition duration-700 ease-out">
+                        <div class="absolute inset-0 bg-gradient-to-t from-darkBg/80 via-transparent to-transparent"></div>
+                        <div class="absolute top-3 right-3">
+                            <span class="px-2.5 py-1 bg-blue-500/20 text-blue-400 text-[10px] font-bold rounded-full backdrop-blur-md border border-blue-500/20">Data</span>
+                        </div>
+                        <div class="absolute bottom-3 left-3 right-3 flex items-center justify-between opacity-0 translate-y-4 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300">
+                            <span class="text-white font-semibold text-sm">Lihat Detail</span>
+                            <div class="w-8 h-8 bg-greenPrimary rounded-full flex items-center justify-center">
+                                <i class="fas fa-arrow-right text-xs text-white"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-5">
+                        <h3 class="text-lg font-bold mb-2 text-slate-100 group-hover:text-greenPrimary transition font-heading">Server Log Data Analysis</h3>
+                        <p class="text-slate-500 text-xs mb-4 line-clamp-2 leading-relaxed">Teknik Data Analyst untuk memproses dan memvisualisasikan log server CentOS 7 guna mendeteksi aktivitas mencurigakan.</p>
+                        <div class="flex flex-wrap gap-1.5">
+                            <span class="text-[10px] font-bold px-2 py-0.5 bg-darkSurface text-slate-400 rounded-md">CentOS 7</span>
+                            <span class="text-[10px] font-bold px-2 py-0.5 bg-darkSurface text-slate-400 rounded-md">Python</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== SERTIFIKASI ===== -->
+    <section id="certifications" class="py-24 lg:py-32 relative">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 reveal-up">
+                <span class="text-greenPrimary text-xs font-bold tracking-[0.25em] uppercase mb-3 block">Pencapaian</span>
+                <h2 class="text-3xl md:text-4xl lg:text-5xl font-bold text-slate-100 font-heading">
+                    Sertifikasi & <span class="gradient-text">Penghargaan</span>
+                </h2>
+                <p class="text-slate-500 mt-4 max-w-2xl mx-auto text-sm lg:text-base">Pengakuan profesional dan sertifikasi kompetensi yang menunjang keahlian.</p>
+            </div>
+
+            <div class="relative max-w-3xl mx-auto">
+                <div class="timeline-line hidden md:block"></div>
+
+                <!-- Cert 1 -->
+                <div class="relative flex flex-col md:flex-row items-center mb-12 reveal-up">
+                    <div class="w-full md:w-1/2 md:pr-12 md:text-right order-2 md:order-1">
+                        <div class="glass-card rounded-2xl p-6 text-left md:text-right">
+                            <div class="flex items-center gap-3 md:justify-end mb-3">
+                                <span class="text-[10px] font-bold text-greenPrimary bg-greenPrimary/10 px-2.5 py-1 rounded-full tracking-wider">2025</span>
+                                <span class="text-[10px] font-bold text-slate-500 bg-darkSurface px-2.5 py-1 rounded-full">Coursera</span>
+                            </div>
+                            <h3 class="font-bold text-lg text-slate-100 font-heading mb-1">Google Cybersecurity Certificate</h3>
+                            <p class="text-xs text-slate-500 leading-relaxed">Sertifikasi profesional dari Google melalui Coursera yang mencakup dasar-dasar keamanan siber, jaringan, dan incident response.</p>
+                        </div>
+                    </div>
+                    <div class="order-1 md:order-2 z-10 w-12 h-12 bg-darkBg border-2 border-greenPrimary rounded-full flex items-center justify-center flex-shrink-0 my-4 md:my-0">
+                        <i class="fas fa-certificate text-greenPrimary"></i>
+                    </div>
+                    <div class="w-full md:w-1/2 md:pl-12 order-3"></div>
+                </div>
+
+                <!-- Cert 2 -->
+                <div class="relative flex flex-col md:flex-row items-center mb-12 reveal-up" style="transition-delay: 0.2s;">
+                    <div class="w-full md:w-1/2 md:pr-12 order-2 md:order-1"></div>
+                    <div class="order-1 md:order-2 z-10 w-12 h-12 bg-darkBg border-2 border-amber-400 rounded-full flex items-center justify-center flex-shrink-0 my-4 md:my-0">
+                        <i class="fas fa-medal text-amber-400"></i>
+                    </div>
+                    <div class="w-full md:w-1/2 md:pl-12 order-3">
+                        <div class="glass-card rounded-2xl p-6">
+                            <div class="flex items-center gap-3 mb-3">
+                                <span class="text-[10px] font-bold text-amber-400 bg-amber-400/10 px-2.5 py-1 rounded-full tracking-wider">2024</span>
+                                <span class="text-[10px] font-bold text-slate-500 bg-darkSurface px-2.5 py-1 rounded-full">Dicoding</span>
+                            </div>
+                            <h3 class="font-bold text-lg text-slate-100 font-heading mb-1">Data Analytics Foundations</h3>
+                            <p class="text-xs text-slate-500 leading-relaxed">Fondasi analisis data dari Dicoding Indonesia yang mencakup teknik pengumpulan, pengolahan, dan visualisasi data.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Cert 3 placeholder for future -->
+                <div class="relative flex flex-col md:flex-row items-center reveal-up" style="transition-delay: 0.4s;">
+                    <div class="w-full md:w-1/2 md:pr-12 md:text-right order-2 md:order-1">
+                        <div class="glass-card rounded-2xl p-6 text-left md:text-right border-dashed! border-slate-700/30!">
+                            <div class="flex items-center gap-3 md:justify-end mb-3">
+                                <span class="text-[10px] font-bold text-slate-600 bg-darkSurface px-2.5 py-1 rounded-full tracking-wider">Coming Soon</span>
+                            </div>
+                            <h3 class="font-bold text-lg text-slate-600 font-heading mb-1">Sertifikasi Berikutnya?</h3>
+                            <p class="text-xs text-slate-600 leading-relaxed">Saat ini sedang menyiapkan sertifikasi berikutnya di bidang Cyber Security. Nantikan update terbaru!</p>
+                        </div>
+                    </div>
+                    <div class="order-1 md:order-2 z-10 w-12 h-12 bg-darkBg border-2 border-slate-700 rounded-full flex items-center justify-center flex-shrink-0 my-4 md:my-0">
+                        <i class="fas fa-lock text-slate-600"></i>
+                    </div>
+                    <div class="w-full md:w-1/2 md:pl-12 order-3"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== KONTAK ===== -->
+    <section id="contact" class="py-24 lg:py-32 relative section-glow grid-bg">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 reveal-up">
+                <span class="text-greenPrimary text-xs font-bold tracking-[0.25em] uppercase mb-3 block">Kontak</span>
+                <h2 class="text-3xl md:text-4xl lg:text-5xl font-bold text-slate-100 font-heading">
+                    Mari <span class="gradient-text">Terhubung</span>
+                </h2>
+                <p class="text-slate-500 mt-4 max-w-2xl mx-auto text-sm lg:text-base">Punya proyek menarik atau ingin berdiskusi? Jangan ragu untuk menghubungi saya.</p>
+            </div>
+
+            <div class="grid lg:grid-cols-5 gap-8">
+                <!-- Contact info -->
+                <div class="lg:col-span-2 space-y-4 reveal-up">
+                    <div class="glass-card rounded-2xl p-5 flex items-start gap-4 group">
+                        <div class="w-11 h-11 bg-greenPrimary/10 rounded-xl flex items-center justify-center flex-shrink-0 group-hover:bg-greenPrimary/20 transition">
+                            <i class="fas fa-envelope text-greenPrimary"></i>
+                        </div>
+                        <div>
+                            <h4 class="text-xs font-bold text-slate-500 uppercase tracking-wider mb-1">Email</h4>
+                            <a href="mailto:emailanda@example.com" class="text-sm text-slate-300 hover:text-greenPrimary transition">emailanda@example.com</a>
+                        </div>
+                    </div>
+                    <div class="glass-card rounded-2xl p-5 flex items-start gap-4 group">
+                        <div class="w-11 h-11 bg-greenPrimary/10 rounded-xl flex items-center justify-center flex-shrink-0 group-hover:bg-greenPrimary/20 transition">
+                            <i class="fab fa-whatsapp text-greenPrimary"></i>
+                        </div>
+                        <div>
+                            <h4 class="text-xs font-bold text-slate-500 uppercase tracking-wider mb-1">WhatsApp</h4>
+                            <a href="https://wa.me/62812XXXX" target="_blank" class="text-sm text-slate-300 hover:text-greenPrimary transition">+62 812-XXXX-XXXX</a>
+                        </div>
+                    </div>
+                    <div class="glass-card rounded-2xl p-5 flex items-start gap-4 group">
+                        <div class="w-11 h-11 bg-greenPrimary/10 rounded-xl flex items-center justify-center flex-shrink-0 group-hover:bg-greenPrimary/20 transition">
+                            <i class="fas fa-map-marker-alt text-greenPrimary"></i>
+                        </div>
+                        <div>
+                            <h4 class="text-xs font-bold text-slate-500 uppercase tracking-wider mb-1">Lokasi</h4>
+                            <p class="text-sm text-slate-300">Jakarta, Indonesia</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contact form -->
+                <div class="lg:col-span-3 reveal-up" style="transition-delay: 0.2s;">
+                    <form id="contact-form" class="glass-card rounded-2xl p-6 lg:p-8 space-y-5">
+                        <div class="grid sm:grid-cols-2 gap-5">
+                            <div>
+                                <label class="text-xs font-bold text-slate-500 uppercase tracking-wider mb-2 block">Nama</label>
+                                <input type="text" placeholder="Nama lengkap" required class="form-input w-full px-4 py-3 rounded-xl text-sm text-slate-200 placeholder-slate-600">
+                            </div>
+                            <div>
+                                <label class="text-xs font-bold text-slate-500 uppercase tracking-wider mb-2 block">Email</label>
+                                <input type="email" placeholder="email@contoh.com" required class="form-input w-full px-4 py-3 rounded-xl text-sm text-slate-200 placeholder-slate-600">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="text-xs font-bold text-slate-500 uppercase tracking-wider mb-2 block">Subjek</label>
+                            <input type="text" placeholder="Topik pesan" required class="form-input w-full px-4 py-3 rounded-xl text-sm text-slate-200 placeholder-slate-600">
+                        </div>
+                        <div>
+                            <label class="text-xs font-bold text-slate-500 uppercase tracking-wider mb-2 block">Pesan</label>
+                            <textarea rows="4" placeholder="Tulis pesan Anda di sini..." required class="form-input w-full px-4 py-3 rounded-xl text-sm text-slate-200 placeholder-slate-600 resize-none"></textarea>
+                        </div>
+                        <button type="submit" class="group w-full sm:w-auto px-8 py-3.5 bg-greenPrimary hover:bg-greenHover text-white rounded-xl transition-all duration-300 shadow-lg shadow-greenPrimary/20 hover:shadow-greenPrimary/40 font-semibold text-sm inline-flex items-center justify-center gap-2 hover:-translate-y-0.5">
+                            <i class="fas fa-paper-plane text-xs"></i> Kirim Pesan
+                            <i class="fas fa-arrow-right text-xs group-hover:translate-x-1 transition-transform"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="py-12 border-t border-darkBorder/30">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+                <div class="flex items-center gap-3">
+                    <span class="font-heading font-extrabold text-lg"><span class="text-greenPrimary">A</span>IZ<span class="text-greenPrimary">.</span></span>
+                    <span class="text-slate-600 text-sm">© 2026 Ahmad Izzulkamal</span>
+                </div>
+                <div class="flex items-center gap-3">
+                    <a href="https://github.com/UsernameAnda" target="_blank" class="w-9 h-9 rounded-lg flex items-center justify-center bg-darkSurface border border-darkBorder text-slate-500 hover:text-greenPrimary hover:border-greenPrimary/30 transition text-sm">
+                        <i class="fab fa-github"></i>
+                    </a>
+                    <a href="https://linkedin.com/in/UsernameAnda" target="_blank" class="w-9 h-9 rounded-lg flex items-center justify-center bg-darkSurface border border-darkBorder text-slate-500 hover:text-greenPrimary hover:border-greenPrimary/30 transition text-sm">
+                        <i class="fab fa-linkedin-in"></i>
+                    </a>
+                    <a href="mailto:emailanda@example.com" class="w-9 h-9 rounded-lg flex items-center justify-center bg-darkSurface border border-darkBorder text-slate-500 hover:text-greenPrimary hover:border-greenPrimary/30 transition text-sm">
+                        <i class="fas fa-envelope"></i>
+                    </a>
+                    <a href="https://wa.me/62812XXXX" target="_blank" class="w-9 h-9 rounded-lg flex items-center justify-center bg-darkSurface border border-darkBorder text-slate-500 hover:text-greenPrimary hover:border-greenPrimary/30 transition text-sm">
+                        <i class="fab fa-whatsapp"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Project Modal -->
+    <div id="project-modal" class="fixed inset-0 z-50 hidden bg-darkBg/80 backdrop-blur-md flex items-center justify-center px-4 opacity-0 transition-opacity duration-300">
+        <div class="bg-darkCard w-full max-w-3xl rounded-2xl shadow-2xl overflow-hidden transform scale-95 transition-transform duration-300 max-h-[90vh] overflow-y-auto border border-darkBorder/50" id="modal-content">
+            <div class="relative h-56 sm:h-72">
+                <img id="modal-img" src="" alt="Project Preview" class="w-full h-full object-cover">
+                <div class="absolute inset-0 bg-gradient-to-t from-darkCard via-transparent to-transparent"></div>
+                <button onclick="closeModal()" class="absolute top-4 right-4 w-10 h-10 bg-darkBg/60 hover:bg-greenPrimary text-white rounded-xl flex items-center justify-center transition backdrop-blur-md border border-white/10">
+                    <i class="fas fa-times text-sm"></i>
+                </button>
+            </div>
+            <div class="p-6 sm:p-8">
+                <h3 id="modal-title" class="text-2xl font-bold mb-3 text-slate-100 font-heading">Nama Project</h3>
+                <div class="flex flex-wrap gap-2 mb-6" id="modal-tech"></div>
+                <h4 class="font-semibold text-slate-300 mb-2 font-heading text-sm uppercase tracking-wider">Deskripsi</h4>
+                <p id="modal-desc" class="text-slate-500 mb-8 leading-relaxed text-sm">Detail project akan muncul di sini.</p>
+                <div class="flex flex-wrap gap-3 pt-4 border-t border-darkBorder/50">
+                    <a id="modal-github" href="#" target="_blank" class="px-5 py-2.5 bg-slate-100 text-slate-900 rounded-xl hover:bg-greenPrimary hover:text-white transition font-semibold text-xs flex items-center gap-2">
+                        <i class="fab fa-github"></i> Repositori
+                    </a>
+                    <a id="modal-demo" href="#" target="_blank" class="px-5 py-2.5 border border-darkBorder hover:border-greenPrimary/40 text-slate-400 hover:text-greenPrimary rounded-xl transition font-semibold text-xs flex items-center gap-2">
+                        <i class="fas fa-external-link-alt"></i> Live Demo
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Back To Top -->
+    <button id="backToTop" class="fixed bottom-6 right-6 z-40 w-11 h-11 bg-greenPrimary text-white rounded-xl flex items-center justify-center text-sm shadow-lg shadow-greenPrimary/20 opacity-0 pointer-events-none transition-all duration-300 hover:bg-greenHover hover:-translate-y-1 hover:shadow-greenPrimary/40">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- Toast -->
+    <div id="toast" class="toast">
+        <div class="glass-card px-6 py-3 rounded-xl flex items-center gap-3 border border-greenPrimary/20">
+            <i class="fas fa-check-circle text-greenPrimary"></i>
+            <span id="toast-msg" class="text-sm text-slate-200 font-medium">Pesan terkirim!</span>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        // ===== PRELOADER =====
+        window.addEventListener('load', () => {
+            setTimeout(() => { document.getElementById('preloader').classList.add('loaded'); }, 600);
+        });
+
+        // ===== AOS INIT =====
+        AOS.init({ duration: 800, easing: 'ease-out-cubic', once: true, offset: 80, disable: 'mobile' });
+
+        // ===== HERO CANVAS - Particle Grid =====
+        const canvas = document.getElementById('hero-canvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+        let mouse = { x: null, y: null };
+        let animFrame;
+
+        function resizeCanvas() {
+            canvas.width = canvas.parentElement.offsetWidth;
+            canvas.height = canvas.parentElement.offsetHeight;
+        }
+        resizeCanvas();
+        window.addEventListener('resize', resizeCanvas);
+
+        canvas.addEventListener('mousemove', (e) => {
+            const rect = canvas.getBoundingClientRect();
+            mouse.x = e.clientX - rect.left;
+            mouse.y = e.clientY - rect.top;
+        });
+        canvas.addEventListener('mouseleave', () => { mouse.x = null; mouse.y = null; });
+
+        class Particle {
+            constructor() { this.reset(); }
+            reset() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.size = Math.random() * 1.5 + 0.5;
+                this.speedX = (Math.random() - 0.5) * 0.3;
+                this.speedY = (Math.random() - 0.5) * 0.3;
+                this.opacity = Math.random() * 0.5 + 0.1;
+            }
+            update() {
+                this.x += this.speedX;
+                this.y += this.speedY;
+                if (this.x < 0 || this.x > canvas.width) this.speedX *= -1;
+                if (this.y < 0 || this.y > canvas.height) this.speedY *= -1;
+                if (mouse.x !== null) {
+                    const dx = this.x - mouse.x, dy = this.y - mouse.y;
+                    const dist = Math.sqrt(dx * dx + dy * dy);
+                    if (dist < 120) {
+                        this.x += dx * 0.01;
+                        this.y += dy * 0.01;
+                    }
+                }
+            }
+            draw() {
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fillStyle = `rgba(16, 185, 129, ${this.opacity})`;
+                ctx.fill();
+            }
+        }
+
+        function initParticles() {
+            particles = [];
+            const count = Math.min(80, Math.floor((canvas.width * canvas.height) / 15000));
+            for (let i = 0; i < count; i++) particles.push(new Particle());
+        }
+        initParticles();
+        window.addEventListener('resize', initParticles);
+
+        function drawLines() {
+            for (let i = 0; i < particles.length; i++) {
+                for (let j = i + 1; j < particles.length; j++) {
+                    const dx = particles[i].x - particles[j].x;
+                    const dy = particles[i].y - particles[j].y;
+                    const dist = Math.sqrt(dx * dx + dy * dy);
+                    if (dist < 150) {
+                        ctx.beginPath();
+                        ctx.moveTo(particles[i].x, particles[i].y);
+                        ctx.lineTo(particles[j].x, particles[j].y);
+                        ctx.strokeStyle = `rgba(16, 185, 129, ${0.06 * (1 - dist / 150)})`;
+                        ctx.lineWidth = 0.5;
+                        ctx.stroke();
+                    }
+                }
+            }
+        }
+
+        function animateParticles() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles.forEach(p => { p.update(); p.draw(); });
+            drawLines();
+            animFrame = requestAnimationFrame(animateParticles);
+        }
+        animateParticles();
+
+        // ===== NAVBAR SCROLL =====
+        const navbar = document.getElementById('navbar');
+        const backToTop = document.getElementById('backToTop');
+        const sections = document.querySelectorAll('section[id]');
+        const navLinks = document.querySelectorAll('.nav-link');
+
+        window.addEventListener('scroll', () => {
+            const scrollY = window.scrollY;
+
+            // Navbar bg
+            if (scrollY > 50) {
+                navbar.style.background = 'rgba(6, 13, 27, 0.85)';
+                navbar.style.backdropFilter = 'blur(20px)';
+                navbar.style.borderBottom = '1px solid rgba(26, 45, 74, 0.3)';
+            } else {
+                navbar.style.background = 'transparent';
+                navbar.style.backdropFilter = 'none';
+                navbar.style.borderBottom = '1px solid transparent';
+            }
+
+            // Back to top
+            if (scrollY > 500) {
+                backToTop.classList.remove('opacity-0', 'pointer-events-none');
+            } else {
+                backToTop.classList.add('opacity-0', 'pointer-events-none');
+            }
+
+            // Active nav link
+            sections.forEach(section => {
+                const top = section.offsetTop - 120;
+                const height = section.offsetHeight;
+                const id = section.getAttribute('id');
+                if (scrollY >= top && scrollY < top + height) {
+                    navLinks.forEach(link => {
+                        link.classList.remove('active', 'text-greenPrimary');
+                        link.classList.add('text-slate-400');
+                        if (link.getAttribute('href') === '#' + id) {
+                            link.classList.add('active', 'text-greenPrimary');
+                            link.classList.remove('text-slate-400');
+                        }
+                    });
+                }
+            });
+        });
+        backToTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+        // ===== THEME TOGGLE =====
+        const html = document.documentElement;
+        const themeToggles = [document.getElementById('theme-toggle'), document.getElementById('theme-toggle-mobile')];
+        const themeIcons = [document.getElementById('theme-icon'), document.getElementById('theme-icon-mobile')];
+
+        themeToggles.forEach(toggle => {
+            toggle.addEventListener('click', () => {
+                html.classList.toggle('dark');
+                const isDark = html.classList.contains('dark');
+                localStorage.theme = isDark ? 'dark' : 'light';
+                themeIcons.forEach(icon => {
+                    icon.classList.toggle('fa-sun', !isDark);
+                    icon.classList.toggle('fa-moon', isDark);
+                });
+            });
+        });
+
+        // ===== MOBILE MENU =====
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const menuIcon = document.getElementById('menu-icon');
+        let menuOpen = false;
+
+        mobileMenuBtn.addEventListener('click', () => {
+            menuOpen = !menuOpen;
+            mobileMenu.classList.toggle('open', menuOpen);
+            menuIcon.classList.toggle('fa-bars', !menuOpen);
+            menuIcon.classList.toggle('fa-times', menuOpen);
+        });
+
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', () => {
+                menuOpen = false;
+                mobileMenu.classList.remove('open');
+                menuIcon.classList.add('fa-bars');
+                menuIcon.classList.remove('fa-times');
+            });
+        });
+
+        // ===== TYPING EFFECT =====
+        const textArray = ["Web Developer", "Cyber Security Enthusiast", "Data Analyst", "Linux Explorer"];
+        let textIndex = 0, charIndex = 0, isDeleting = false;
+        const typingEl = document.getElementById('typing-text');
+
+        function type() {
+            const currentText = textArray[textIndex];
+            if (isDeleting) { typingEl.textContent = currentText.substring(0, charIndex - 1); charIndex--; }
+            else { typingEl.textContent = currentText.substring(0, charIndex + 1); charIndex++; }
+            let speed = isDeleting ? 30 : 80;
+            if (!isDeleting && charIndex === currentText.length) { speed = 2000; isDeleting = true; }
+            else if (isDeleting && charIndex === 0) { isDeleting = false; textIndex = (textIndex + 1) % textArray.length; speed = 500; }
+            setTimeout(type, speed);
+        }
+        setTimeout(type, 1200);
+
+        // ===== SCROLL REVEAL =====
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    // Animate skill bars
+                    entry.target.querySelectorAll('.skill-bar-fill').forEach(bar => bar.classList.add('animated'));
+                }
+            });
+        }, { threshold: 0.15, rootMargin: '0px 0px -50px 0px' });
+
+        document.querySelectorAll('.reveal-up, .stagger-children').forEach(el => revealObserver.observe(el));
+
+        // ===== STAT COUNTER =====
+        const counterObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const el = entry.target;
+                    const target = parseInt(el.dataset.target);
+                    let current = 0;
+                    const increment = target / 40;
+                    const timer = setInterval(() => {
+                        current += increment;
+                        if (current >= target) { current = target; clearInterval(timer); }
+                        el.textContent = Math.floor(current) + '+';
+                    }, 40);
+                    counterObserver.unobserve(el);
+                }
+            });
+        }, { threshold: 0.5 });
+
+        document.querySelectorAll('.stat-number').forEach(el => counterObserver.observe(el));
+
+        // ===== PROJECT FILTER =====
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const projectCards = document.querySelectorAll('.project-card');
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                const filter = btn.dataset.filter;
+                projectCards.forEach(card => {
+                    if (filter === 'all' || card.dataset.category === filter) {
+                        card.style.display = 'block';
+                        card.style.opacity = '0';
+                        card.style.transform = 'translateY(20px)';
+                        setTimeout(() => { card.style.opacity = '1'; card.style.transform = 'translateY(0)'; }, 50);
+                    } else {
+                        card.style.opacity = '0';
+                        card.style.transform = 'translateY(20px)';
+                        setTimeout(() => { card.style.display = 'none'; }, 300);
+                    }
+                });
+            });
+        });
+
+        // Style filter buttons
+        function styleFilterBtns() {
+            filterBtns.forEach(btn => {
+                if (btn.classList.contains('active')) {
+                    btn.style.background = '#10B981';
+                    btn.style.color = '#fff';
+                    btn.style.boxShadow = '0 4px 20px rgba(16, 185, 129, 0.3)';
+                } else {
+                    btn.style.background = 'rgba(12, 24, 41, 0.6)';
+                    btn.style.color = '#64748B';
+                    btn.style.boxShadow = 'none';
+                    btn.style.border = '1px solid rgba(26, 45, 74, 0.5)';
+                }
+            });
+        }
+        styleFilterBtns();
+        filterBtns.forEach(btn => btn.addEventListener('click', styleFilterBtns));
+
+        // Add transition to project cards
+        projectCards.forEach(card => { card.style.transition = 'all 0.4s cubic-bezier(0.4, 0, 0.2, 1)'; });
+
+        // ===== PROJECT MODAL =====
+        const modal = document.getElementById('project-modal');
+        const modalContent = document.getElementById('modal-content');
+
+        const projectsData = {
+            'modal1': {
+                title: 'Network Vulnerability Assessment',
+                img: 'https://picsum.photos/seed/vuln-assess/800/500.jpg',
+                tech: ['Kali Linux', 'Nmap', 'Network Security'],
+                desc: 'Melakukan pemindaian kerentanan port dan jaringan pada server lokal secara terpusat dengan memanfaatkan Nmap. Tujuan utama simulasi ini adalah untuk identifikasi titik lemah sistem sebelum dieksploitasi oleh pihak tak bertanggung jawab. Proses mencakup service enumeration, OS fingerprinting, dan vulnerability scanning yang komprehensif.',
+                githubLink: 'https://github.com/UsernameAnda/vulnerability-assessment',
+                demoLink: '#'
+            },
+            'modal2': {
+                title: 'Web Application Pentest',
+                img: 'https://picsum.photos/seed/web-pentest/800/500.jpg',
+                tech: ['Burp Suite', 'Web Security', 'OWASP'],
+                desc: 'Menganalisa lalu lintas data pada aplikasi web dan melakukan percobaan injeksi parameter menggunakan Burp Suite. Menghasilkan output berupa laporan keamanan web dari segi SQL Injection maupun XSS vulnerabilities. Testing dilakukan pada aplikasi yang memiliki izin eksplisit untuk pengujian keamanan.',
+                githubLink: 'https://github.com/UsernameAnda/web-pentest',
+                demoLink: '#'
+            },
+            'modal3': {
+                title: 'Server Log Data Analysis',
+                img: 'https://picsum.photos/seed/log-analysis/800/500.jpg',
+                tech: ['CentOS 7', 'Python', 'Data Analytics'],
+                desc: 'Menggunakan keahlian pengolahan data dengan library Python untuk menguraikan ratusan baris log server dari OS CentOS 7. Melakukan normalisasi data log untuk memvisualisasikan akses yang mencurigakan, mengidentifikasi pola serangan, dan membuat dashboard monitoring sederhana.',
+                githubLink: 'https://github.com/UsernameAnda/log-analyzer',
+                demoLink: '#'
+            }
+        };
+
+        window.openModal = function(id) {
+            const data = projectsData[id];
+            document.getElementById('modal-title').textContent = data.title;
+            document.getElementById('modal-img').src = data.img;
+            document.getElementById('modal-desc').textContent = data.desc;
+            document.getElementById('modal-github').href = data.githubLink;
+            document.getElementById('modal-demo').href = data.demoLink;
+            document.getElementById('modal-demo').style.display = data.demoLink === '#' ? 'none' : 'flex';
+
+            const techContainer = document.getElementById('modal-tech');
+            techContainer.innerHTML = '';
+            data.tech.forEach(t => {
+                const span = document.createElement('span');
+                span.className = 'text-[10px] font-bold px-2.5 py-1 bg-greenPrimary/10 text-greenPrimary rounded-md';
+                span.textContent = t;
+                techContainer.appendChild(span);
+            });
+
+            modal.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+            requestAnimationFrame(() => {
+                modal.classList.remove('opacity-0');
+                modalContent.classList.remove('scale-95');
+                modalContent.classList.add('scale-100');
+            });
+        };
+
+        window.closeModal = function() {
+            modal.classList.add('opacity-0');
+            modalContent.classList.remove('scale-100');
+            modalContent.classList.add('scale-95');
+            setTimeout(() => { modal.classList.add('hidden'); document.body.style.overflow = 'auto'; }, 300);
+        };
+
+        modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
+        document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeModal(); });
+
+        // ===== CONTACT FORM =====
+        document.getElementById('contact-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            showToast('Pesan berhasil dikirim! Saya akan segera merespons.');
+            this.reset();
+        });
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-msg').textContent = msg;
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 3500);
+        }
+
+        // ===== SMOOTH SCROLL FOR ALL ANCHORS =====
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    e.preventDefault();
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
